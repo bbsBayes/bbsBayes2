@@ -168,7 +168,7 @@ transformed parameters {
   if(use_pois){
     phi = 0;
   }else{
-    phi = 1/sqrt(sdnoise); //as recommended to avoid prior that places most prior mass at very high overdispersion by https://github.com/stan-dev/stan/wiki/Prior-Choice-Recommendations
+    phi = inv_square(sdnoise); //as recommended to avoid prior that places most prior mass at very high overdispersion by https://github.com/stan-dev/stan/wiki/Prior-Choice-Recommendations
   }
 
    strata = (sdstrata_scaled*strata_raw) + STRATA;
